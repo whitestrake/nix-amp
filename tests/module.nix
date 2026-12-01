@@ -723,6 +723,8 @@
 
   vm = pkgs.testers.runNixOSTest {
     name = "amp-module";
+    # Fail a stuck VM well before the 60-minute job timeout; a full run takes a few minutes.
+    globalTimeout = 900;
 
     nodes = {
       machine = {
