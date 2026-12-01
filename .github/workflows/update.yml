@@ -54,7 +54,12 @@ jobs:
         run: |
           set -euo pipefail
 
-          nix run nixpkgs#nix-update -- \
+          # nix-update evaluates the flake from the store path that
+          # `nix flake metadata` reports, which newer Nix no longer copies
+          # into the store, so archive the flake first.
+          nix flake archive
+
+          nix run --inputs-from . nixpkgs#nix-update -- \
             --flake \
             --use-update-script \
             ampinstmgr
