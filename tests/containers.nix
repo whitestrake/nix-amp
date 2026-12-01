@@ -34,6 +34,8 @@
 in
   pkgs.testers.runNixOSTest {
     name = "amp-container-runtimes";
+    # Fail a stuck VM well before the 60-minute job timeout; a full run takes a few minutes.
+    globalTimeout = 900;
 
     nodes = {
       # Test rootless Podman alone, then beside rootful Docker to catch socket
