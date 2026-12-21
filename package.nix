@@ -168,14 +168,14 @@
 in
   stdenv.mkDerivation (finalAttrs: {
     pname = "ampinstmgr";
-    version = "2.8.0.10";
+    version = "2.8.0.12";
 
     src = fetchurl {
       urls = [
         "https://github.com/whitestrake/nix-amp/releases/download/upstream-ampinstmgr-${finalAttrs.version}/ampinstmgr-${finalAttrs.version}.x86_64.${srcFormat}"
         "https://repo.cubecoders.com/ampinstmgr-${finalAttrs.version}.x86_64.${srcFormat}"
       ];
-      hash = "sha256-BAFpPameG75ilFtb/UbR1EpRnVy+rohdkz8PkBt9osQ=";
+      hash = "sha256-OPTOYRJtY+9uekmdCFqZoCoUSq4smqjv9buV/Z+KZPc=";
     };
 
     sourceRoot = ".";
